@@ -40,10 +40,10 @@ function NavigationItem({ href, label, icon: Icon, isActive }: { href: string; l
       prefetch={href === "/admin" ? false : undefined}
       aria-current={isActive ? "page" : undefined}
       draggable={false}
-      className="flex flex-col items-center justify-center rounded-full text-sm font-medium text-muted-foreground transition-[color,background-color,box-shadow] duration-200 [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:shadow-sm aria-[current=page]:shadow-primary/15 motion-reduce:transition-none"
+      className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-sm font-medium text-muted-foreground transition-[color,background-color,box-shadow] duration-200 [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:shadow-sm aria-[current=page]:shadow-primary/15 motion-reduce:transition-none"
     >
       <Icon className="size-6.25 shrink-0" aria-hidden={true} />
-      <span>{label}</span>
+      <span className="sr-only">{label}</span>
     </Link>
   );
 }
