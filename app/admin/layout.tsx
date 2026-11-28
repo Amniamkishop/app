@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { requireAdmin } from "@/lib/auth/admin";
+import { AdminNavigation } from "@/components/admin-navigation";
 
 export const metadata: Metadata = {
   title: "Админка",
@@ -10,20 +11,19 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
+    <Suspense fallback={<p role="status" className="p-6 text-sm text-muted-foreground">Проверяем доступ…</p>}>
+      <AdminShell>{children}</AdminShell>
+    </Suspense>
+  );
+}
+
+async function AdminShell({ children }: { children: ReactNode }) {
+  await requireAdmin();
+
+  return (
     <div className="flex flex-1 flex-col bg-muted/30">
-      <header className="border-b bg-background">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-          <Link href="/admin" className="font-semibold">
-            Amniamki Shop · Админка
-          </Link>
-          <nav aria-label="Навигация администратора">
-            <Link href="/" className="text-sm underline underline-offset-4">
-              Открыть сайт
-            </Link>
-          </nav>
-        </div>
-      </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
+        <AdminNavigation />
         {children}
       </main>
     </div>

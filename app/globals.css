@@ -144,3 +144,7 @@ body {
   -ms-user-select: none;
   user-select: none;
 }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}

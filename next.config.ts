@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["guards-prepare-roses-pastor.trycloudflare.com"],
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,

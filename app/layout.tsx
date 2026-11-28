@@ -7,6 +7,10 @@ import {
   Geist_Mono
 } from "next/font/google";
 import "./globals.css";
+import { AppProvider } from "@/provider";
+import { Suspense } from "react";
+import { BottomNavigation } from "@/components/bottom-navigation";
+import { AppHeader } from "@/components/app-header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,11 +56,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          id="restore-color-theme"
+          dangerouslySetInnerHTML={{ __html: `try { document.documentElement.classList.toggle("dark", localStorage.getItem("theme") === "dark"); } catch {}` }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
-        {children}
+        <AppProvider>
+          <div className="flex flex-1 flex-col bg-muted text-foreground pb-[calc(96px+env(safe-area-inset-bottom,0px))]">
+            <AppHeader className="fixed z-50 mt-10" />
+            <div className="mt-34">
+              {children}
+            </div>
+          </div>
+          <Suspense fallback={null}>
+            <BottomNavigation />
+          </Suspense>
+        </AppProvider>
       </body>
     </html>
   );
 }
+
