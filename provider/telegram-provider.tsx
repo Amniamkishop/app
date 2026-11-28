@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { backButton, closingBehavior, initFp, isTMA, swipeBehavior, viewport } from "@tma.js/sdk";
 import { TelegramAuth } from "./telegram-auth";
 
 export function TelegramProvider({ children }: { children: ReactNode }) {
+  return <>{children}<TelegramAuth /><Suspense fallback={null}><TelegramRuntime /></Suspense></>;
+}
+
+function TelegramRuntime() {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -78,5 +82,5 @@ export function TelegramProvider({ children }: { children: ReactNode }) {
     };
   }, [pathname, router]);
 
-  return <>{children}<TelegramAuth /></>;
+  return null;
 }
